@@ -164,6 +164,16 @@ resource "cloudflare_zone_setting" "this" {
   value      = each.value.value
 }
 
+# Bot Fight Mode is per zone: no rule can exempt an API path or a CI runner from it. It also turns on JavaScript
+# Detections, which adds a script to every HTML page and stays on after Bot Fight Mode is turned off.
+resource "cloudflare_bot_management" "this" {
+  for_each = var.zones_without_bot_fight_mode
+
+  zone_id    = local.zone_ids[each.key]
+  fight_mode = false
+  enable_js  = false
+}
+
 data "cloudflare_zero_trust_tunnel_cloudflared_token" "homelab" {
   account_id = var.account_id
   tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.homelab.id
