@@ -40,7 +40,7 @@ Talos Linux Kubernetes cluster on Proxmox VE (apollo, ares) + Ceph, managed with
 | Path | Content |
 |---|---|
 | `infrastructure/tofu/proxmox` | Talos VMs (`vms.tf`), Image Factory schematics/images, Talos machine config + bootstrap (`talos.tf`), node map `var.nodes` (`variables.tf`). State in RGW bucket `opentofu-state`. |
-| `infrastructure/tofu/cloudflare` | Zones' static records, Cloudflare tunnel + its ingress, Access. |
+| `infrastructure/tofu/cloudflare` | Zones' static records and settings, bot settings, Cloudflare tunnel + its ingress, Access. |
 | `infrastructure/talos/patches` | Talos config patches: `common.yaml.tftpl` (addressing by MAC, VIP, both NICs), `controlplane.yaml`, `firewall.yaml`, `gpu.yaml`. |
 | `infrastructure/rgw` | RGW user keys (`<user>.sops.env`: volsync, opentofu, stackgres-backups, talos-backup, harbor). |
 | `infrastructure/hosts/alloy` | Grafana Alloy config for both Proxmox hosts (node metrics to Mimir); `task hosts:alloy` pushes it. |

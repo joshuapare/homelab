@@ -32,3 +32,9 @@ variable "unmanaged_zone_settings" {
   type        = set(string)
   default     = ["monomotion.org/ssl"]
 }
+
+variable "zones_without_bot_fight_mode" {
+  description = "Zones that serve APIs to programs. Needs the Bot Management Write permission on the API token."
+  type        = set(string)
+  default     = ["mononen.dev"]
+}
