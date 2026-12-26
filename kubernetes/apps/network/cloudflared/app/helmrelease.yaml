@@ -34,7 +34,8 @@ spec:
               - 0.0.0.0:2000
               - run
             env:
-              TUNNEL_TRANSPORT_PROTOCOL: quic
+              # QUIC, and HTTP/2 when UDP is blocked. "quic" would never fall back.
+              TUNNEL_TRANSPORT_PROTOCOL: auto
               TUNNEL_TOKEN:
                 valueFrom:
                   secretKeyRef:

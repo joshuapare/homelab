@@ -71,6 +71,7 @@ spec:
         http:
           middlewares:
             - network-hsts@kubernetescrd
+            - network-strip-cloudflare-headers@kubernetescrd
         # Traefik v3 defaults readTimeout to 60s; large uploads (immich, harbor) need longer.
         transport:
           respondingTimeouts:
@@ -98,3 +99,17 @@ spec:
           headers:
             stsSeconds: 31449600
             stsIncludeSubdomains: true
+      # Nothing reaches this ingress through Cloudflare, so its request headers say nothing here. An empty value
+      # removes the header. traefik-external must keep them.
+      - apiVersion: traefik.io/v1alpha1
+        kind: Middleware
+        metadata:
+          name: strip-cloudflare-headers
+          namespace: network
+        spec:
+          headers:
+            customRequestHeaders:
+              CF-Connecting-IP: ""
+              CF-Connecting-IPv6: ""
+              CF-IPCountry: ""
+              True-Client-IP: ""
